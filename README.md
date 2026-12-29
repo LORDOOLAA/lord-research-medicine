@@ -4,7 +4,7 @@ Twenty-one agent skills for a medical study, on top of the shared research pipel
 
 It is for a clinician-researcher, a health-data scientist or a medical-imaging group: a cohort study, a prediction model, a trial analysis, a pathology pipeline, a regulatory evidence package. Everything here is written to research boundaries rather than to care: the skills produce research artefacts and drafts for a qualified professional to check, not clinical advice, and several of them say so in their own text.
 
-The twenty-one field skills are vendored from public repositories, unchanged, with their upstream commits in `CREDITS.md`. The lifecycle skills are the shared pipeline at core commit `89af486` (89af48657e739a12845c50341178f999893c93e8).
+The twenty-one field skills are vendored from public repositories, unchanged, with their upstream commits in `CREDITS.md`. The lifecycle skills are the shared pipeline at core commit `6bd840f` (6bd840fde447b20462e405770abaa3dce3d43a3a).
 
 ## Start
 
