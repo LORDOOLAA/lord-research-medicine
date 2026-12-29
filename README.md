@@ -1,10 +1,10 @@
 # lord-research-medicine
 
-The full research lifecycle plus the clinical-research, imaging and regulatory skills a medical study runs on, written to research boundaries rather than care. 21 field skills sit on the same pipeline, checkers and review panel as every other area.
+Twenty-one agent skills for a medical study, on top of the 128-skill research pipeline: clinical data and prediction models, pharmacology, medical imaging and pathology, cancer variant evidence, and regulatory readiness.
 
-For a clinician-researcher, a health-data scientist or a medical-imaging group: a cohort study, a prediction model, a trial analysis, a pathology pipeline, a regulatory evidence package.
+It is for a clinician-researcher, a health-data scientist or a medical-imaging group: a cohort study, a prediction model, a trial analysis, a pathology pipeline, a regulatory evidence package. Everything here is written to research boundaries rather than to care: the skills produce research artefacts and drafts for a qualified professional to check, not clinical advice, and several of them say so in their own text.
 
-This repository is self-contained: 21 field skills plus 128 lifecycle skills, all in `skills/`. It carries the shared pipeline at core commit `5d2103f` (5d2103f352596a5cafe91886802c20c6b7b75a2b).
+The twenty-one field skills are vendored from public repositories, unchanged, with their upstream commits in `CREDITS.md`. The 128 lifecycle skills are the shared pipeline at core commit `5d2103f` (5d2103f352596a5cafe91886802c20c6b7b75a2b).
 
 ## Start
 
@@ -21,50 +21,54 @@ Then follow the route it prints. If you already have a research question, ideati
 ## What this area covers
 
 - Clinical data and models: `pyhealth`, `clinical-decision-support`, `clinical-reports`, `treatment-plans`.
-- Pharmacology: `pkpd-modeling` (NCA, compartmental and population PK, exposure-response, bioequivalence, DDI under ICH M12).
-- Imaging and pathology: `pydicom`, `imaging-data-commons`, `pathml`, `histolab`, `cellprofiler`, `deepspot-m` is in the biology repo.
+- Pharmacology: `pkpd-modeling` for non-compartmental, compartmental and population PK, exposure-response, bioequivalence and DDI work under ICH M12.
+- Imaging and pathology: `pydicom`, `imaging-data-commons`, `pathml`, `histolab`, `cellprofiler`. The spot-detection skill `deepspot-m` is in the bio repository.
 - Cancer and variant evidence: `depmap`, `folklore-variant-evidence`, `database-lookup`.
 - Preclinical animal work: `relsa-severity-assessment`.
-- Regulatory and standards: `iso-standards-readiness`, `analytical-method-validation` is in the chemistry repo.
+- Regulatory readiness: `iso-standards-readiness`. Analytical method validation under ICH Q2(R2)/Q14 is in the chemistry repository.
 - Lab automation and records: `benchling-integration`, `labarchive-integration`, `opentrons-integration`, `pylabrobot`, `protocolsio-integration`, `ginkgo-cloud-lab`.
 
 ## Field skills in this repository (21)
 
 | Skill | What it does |
 |---|---|
+| `benchling-integration` | Benchling Python SDK and REST API integration for registry entities, inventory, ELN entries, workflows, Benchling Apps, and Data Warehouse queries. |
+| `cellprofiler` | Runs reproducible CellProfiler microscopy pipelines for nuclear segmentation, cell counts, and per-object fluorescence measurements. |
 | `clinical-decision-support` | Prepares and validates research-only clinical decision-support evaluation, evidence-profile, cohort, survival, biomarker/model, privacy, and governance artifacts. |
 | `clinical-reports` | Creates safety-bounded draft structures and runs local deterministic checks for clinical case, diagnostic, trial, safety, and aggregate research reports. |
-| `treatment-plans` | Formats and structurally validates local treatment-plan documentation after clinical decisions have already been supplied and verified by authorized licensed professionals. |
-| `pyhealth` | Builds and validates PyHealth clinical machine-learning pipelines for EHR, signals, imaging, and medical codes. |
-| `pkpd-modeling` | Pharmacokinetic and pharmacodynamic modelling and simulation - non-compartmental analysis, compartmental and population PK, PK/PD and exposure-response, TMDD, PBPK orientation, bioequivalence,... |
-| `imaging-data-commons` | Queries and downloads public cancer imaging data from NCI Imaging Data Commons. |
-| `pydicom` | Reads, inspects, writes, transforms, and preflights local DICOM datasets and pixel data. |
-| `pathml` | Supports local computational pathology research with PathML: slide loading and tiling, preprocessing and QC, h5path storage, multiplex quantification, spatial graphs, and bounded model inference. |
-| `histolab` | Extracts and preprocesses whole-slide histology image tiles with Histolab. |
-| `cellprofiler` | Runs reproducible CellProfiler microscopy pipelines for nuclear segmentation, cell counts, and per-object fluorescence measurements. |
-| `relsa-severity-assessment` | Supports multivariate severity assessment and exploratory endpoint-time score forecasting for laboratory animal studies using the RELSA (RELative Severity Assessment) score and ARIMA-based foRcast... |
-| `iso-standards-readiness` | Prepares and structurally reviews readiness evidence for ISO management-system and laboratory-competence standards - ISO 13485 medical device QMS, ISO 14971 device risk management, ISO/IEC 17025... |
-| `folklore-variant-evidence` | Retrieves ClinGen gene-disease validity assertions for a public gene or disease, and reviews source-linked public evidence and literature for one supported GRCh38 germline nuclear SNV or simple... |
-| `depmap` | Retrieves and analyzes Cancer Dependency Map (DepMap) release data, including CRISPR Chronos gene effects, cancer model annotations, omics biomarkers, and PRISM drug sensitivity. |
 | `database-lookup` | Queries documented public database APIs with explicit endpoints, filters, pagination, and provenance. |
-| `opentrons-integration` | Authors, reviews, migrates, simulates, and troubleshoots official Opentrons Python Protocol API v2 protocols for Flex and OT-2 robots. |
-| `benchling-integration` | Benchling Python SDK and REST API integration for registry entities, inventory, ELN entries, workflows, Benchling Apps, and Data Warehouse queries. |
-| `labarchive-integration` | Integrates with the official LabArchives ELN REST-like API and Inventory API v1. |
-| `protocolsio-integration` | Reads, validates, and safely exports protocols.io data with current official REST/MCP contracts, or creates non-executing mutation plans. |
-| `pylabrobot` | Develops and reviews PyLabRobot lab-automation resources, liquid-handling plans, offline simulations, and supported-device integrations. |
+| `depmap` | Retrieves and analyzes Cancer Dependency Map (DepMap) release data, including CRISPR Chronos gene effects, cancer model annotations, omics biomarkers, and PRISM drug sensitivity. |
+| `folklore-variant-evidence` | Retrieves ClinGen gene-disease validity assertions and the source-linked evidence for one germline variant. |
 | `ginkgo-cloud-lab` | Guides protocol selection, input preparation, pricing checks, and browser ordering on Ginkgo Bioworks Cloud Lab (cloud.ginkgo.bio). |
+| `histolab` | Extracts and preprocesses whole-slide histology image tiles with Histolab. |
+| `imaging-data-commons` | Queries and downloads public cancer imaging data from NCI Imaging Data Commons. |
+| `iso-standards-readiness` | Prepares and reviews the evidence an ISO management-system or laboratory-competence audit asks for, including ISO 13485, 14971, 17025 and 15189. |
+| `labarchive-integration` | Integrates with the official LabArchives ELN REST-like API and Inventory API v1. |
+| `opentrons-integration` | Authors, reviews, migrates, simulates, and troubleshoots official Opentrons Python Protocol API v2 protocols for Flex and OT-2 robots. |
+| `pathml` | Supports local computational pathology research with PathML: slide loading and tiling, preprocessing and QC, h5path storage, multiplex quantification, spatial graphs, and bounded model inference. |
+| `pkpd-modeling` | Fits and reports pharmacokinetic and pharmacodynamic models, from non-compartmental analysis through population PK and exposure-response to bioequivalence and first-in-human dose. |
+| `protocolsio-integration` | Reads, validates, and safely exports protocols.io data with current official REST/MCP contracts, or creates non-executing mutation plans. |
+| `pydicom` | Reads, inspects, writes, transforms, and preflights local DICOM datasets and pixel data. |
+| `pyhealth` | Builds and validates PyHealth clinical machine-learning pipelines for EHR, signals, imaging, and medical codes. |
+| `pylabrobot` | Develops and reviews PyLabRobot lab-automation resources, liquid-handling plans, offline simulations, and supported-device integrations. |
+| `relsa-severity-assessment` | Supports multivariate severity assessment and exploratory endpoint-time score forecasting for laboratory animal studies using the RELSA (RELative Severity Assessment) score and ARIMA-based foRcast forecasting. |
+| `treatment-plans` | Formats and structurally validates local treatment-plan documentation after clinical decisions have already been supplied and verified by authorized licensed professionals. |
 
 ## What this repository does not cover
 
-- Nothing here diagnoses, treats or recommends care. `clinical-decision-support` and `treatment-plans` are research and formatting aids with explicit boundaries, and they need a licensed clinician.
-- No clinical trial operations: no EDC, no randomisation service, no regulatory submission gateway.
-- No EHR connection or PHI handling beyond what you supply locally. De-identification is your responsibility and your ethics approval's.
-- No ISO certification, accreditation or inspection outcome. `iso-standards-readiness` prepares evidence; a qualified RA/QA reviewer and the certification body decide.
+- No clinical decision-making, diagnosis or prescribing: the skills stop at research artefacts and drafts for a licensed professional.
+- No trial protocol authoring, no statistical analysis plan template, no regulatory submission assembly beyond the ISO readiness check.
+- No genetics or wet-lab benchwork beyond the records and automation integrations; variant interpretation for germline work sits in the bio repository.
+- No health-economics or budget-impact modelling.
 
-It also does not carry the upstream catalogue's cross-field extras: paper-search APIs, poster and slide templates, image generation, market research. The shared pipeline already does those jobs (`literature-research`, `paper-reader`, `latex-posters`, `scientific-slides`, `scientific-visualization`), so they are not duplicated here. The full list of what was left out and why is in `CREDITS.md`.
+## How this pipeline changes for this field
 
-## Licence
+Medicine changes the pipeline at every gate, because the failure modes are different. The design stage has to fix the estimand, the cohort definition and the reporting standard (STROBE, TRIPOD, CONSORT) before any model is fit, and `clinical-decision-support` is where that gets written down. Leakage is the main statistical threat, so the core's `data-leakage-audit` and `experiment-audit` matter more than any modelling skill. Privacy and governance constraints arrive earlier than in other fields, which is why several skills here are explicit about what they will not produce.
 
-MIT for the pipeline and for everything written for this repository (`LICENSE`, Copyright 2026 Adel Abbas). The vendored skills keep their own licences: MIT for the 21 field skills from `K-Dense-AI/scientific-agent-skills`, and MIT or Apache-2.0 for the lifecycle skills, each recorded in `CREDITS.md` and `upstream.lock`, with `ORIGIN.md` and `LICENSE-UPSTREAM` in every vendored folder. Nothing vendored has been modified.
+The field layer is broad but uneven: twenty-one skills, strong on imaging, pathology and pharmacology, thinner on trial operations and health economics.
+
+## Licence and credits
+
+MIT for the 21 skills written for the pipeline and for everything written for this repository (`LICENSE`, Copyright 2026 Adel Abbas). The vendored skills keep their own licences: MIT for all twenty-one field skills here, and MIT or Apache-2.0 across the lifecycle layer. Each is recorded with its upstream commit in `CREDITS.md` and `upstream.lock`, and every vendored folder carries `ORIGIN.md` and `LICENSE-UPSTREAM`. Nothing vendored has been modified.
 
 Changes to this repository are listed in `CHANGELOG.md`.
